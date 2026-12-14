@@ -39,6 +39,14 @@ def get_item(item_id: int) -> Item:
     return item
 
 
+@app.put("/items/{item_id}", response_model=Item)
+def update_item(item_id: int, payload: ItemCreate) -> Item:
+    item = storage.update(item_id, payload)
+    if item is None:
+        raise HTTPException(status_code=404, detail="Запис не знайдено")
+    return item
+
+
 @app.delete("/items/{item_id}", status_code=204)
 def delete_item(item_id: int) -> Response:
     if not storage.delete(item_id):

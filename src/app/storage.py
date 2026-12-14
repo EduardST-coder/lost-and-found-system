@@ -1,3 +1,4 @@
+
 """Сховище записів.
 
 Дані живуть у пам'яті процесу і зникають після перезапуску. Для стартового
@@ -40,12 +41,6 @@ class ItemStorage:
         updated_item = item.model_copy(update=payload.model_dump())
         self._items[item_id] = updated_item
         return updated_item
-
-    def delete(self, item_id: int) -> bool:
-        if item_id not in self._items:
-            return False
-        del self._items[item_id]
-        return True
 
     def clear(self) -> None:
         self._items.clear()

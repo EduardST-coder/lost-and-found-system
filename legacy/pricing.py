@@ -1,57 +1,74 @@
-"""Розрахунок вартості замовлення.
+"""Розрахунок вартості замовлення."""
 
-Модуль дістався разом із проєктом від попередньої команди. Він працює: тести
-в `tests/legacy/` фіксують його поточну поведінку. Рефакторити цей модуль ви
-будете на ЛР3, і ті самі тести мають лишитись зеленими без жодної правки.
-"""
+BULK_QUANTITY_THRESHOLD = 10
+BULK_DISCOUNT_RATE = 0.05
+
+CUSTOMER_DISCOUNTS = {
+    "regular": (0.05, 0.10),
+    "vip": (0.10, 0.15),
+    "staff": (0.15, 0.20),
+}
+DISCOUNT_THRESHOLD_LOW = 500
+DISCOUNT_THRESHOLD_HIGH = 1000
+
+WELCOME_DISCOUNT_RATE = 0.05
+SPRING_DISCOUNT_THRESHOLD = 300
+SPRING_DISCOUNT_AMOUNT = 50
+
+FREE_DELIVERY_THRESHOLD = 800
+NATIONAL_DELIVERY_FEE = 60
+INTERNATIONAL_DELIVERY_FEE_LOW = 150
+INTERNATIONAL_DELIVERY_FEE_HIGH = 100
 
 
 def calculate_order_total(items, customer_type, promo_code, region):
     total = 0
-    for item in items:
-        if item["quantity"] > 0:
-            if item["price"] > 0:
-                line = item["price"] * item["quantity"]
-                if item["quantity"] >= 10:
-                    line = line - line * 0.05
-                total = total + line
 
-    if customer_type == "regular":
-        if total > 1000:
-            total = total - total * 0.1
-        elif total > 500:
-            total = total - total * 0.05
-    elif customer_type == "vip":
-        if total > 1000:
-            total = total - total * 0.15
-        elif total > 500:
-            total = total - total * 0.1
-    elif customer_type == "staff":
-        if total > 1000:
-            total = total - total * 0.2
-        elif total > 500:
-            total = total - total * 0.15
+    for item in items:
+        quantity = item["quantity"]
+        price = item["price"]
+
+        if quantity <= 0 or price <= 0:
+            continue
+
+        line = price * quantity
+
+        if quantity >= BULK_QUANTITY_THRESHOLD:
+            line -= line * BULK_DISCOUNT_RATE
+
+        total += line
+
+    discounts = CUSTOMER_DISCOUNTS.get(customer_type)
+
+    if discounts:
+        if total > DISCOUNT_THRESHOLD_HIGH:
+            discount_rate = discounts[1]
+        elif total > DISCOUNT_THRESHOLD_LOW:
+            discount_rate = discounts[0]
+        else:
+            discount_rate = 0
+
+        total -= total * discount_rate
 
     if promo_code == "WELCOME":
-        total = total - total * 0.05
-    if promo_code == "SPRING":
-        if total > 300:
-            total = total - 50
+        total -= total * WELCOME_DISCOUNT_RATE
+    elif promo_code == "SPRING" and total > SPRING_DISCOUNT_THRESHOLD:
+        total -= SPRING_DISCOUNT_AMOUNT
 
     if region == "local":
         delivery = 0
     elif region == "national":
-        if total > 800:
-            delivery = 0
-        else:
-            delivery = 60
+        delivery = 0 if total > FREE_DELIVERY_THRESHOLD else NATIONAL_DELIVERY_FEE
     else:
-        if total > 800:
-            delivery = 100
-        else:
-            delivery = 150
+        delivery = (
+            INTERNATIONAL_DELIVERY_FEE_HIGH
+            if total > FREE_DELIVERY_THRESHOLD
+            else INTERNATIONAL_DELIVERY_FEE_LOW
+        )
 
-    total = total + delivery
+    total += delivery
+
     if total < 0:
         total = 0
+
     return round(total, 2)

@@ -1,3 +1,4 @@
+
 # Контракт курсу: lint, test, run, build. Імена цілей міняти не можна, їх
 # перевіряє валідатор. Що саме стоїть за кожною ціллю, вирішуєте ви.
 
@@ -11,7 +12,7 @@ TAG ?= dev
 
 help:
 	@echo "make install  створити .venv і поставити залежності"
-	@echo "make lint     перевірити код лінтером"
+	@echo "make lint     перевірити код форматером і лінтером"
 	@echo "make test     прогнати тести"
 	@echo "make run      підняти сервіс локально"
 	@echo "make build    зібрати образ (працює після ЛР6)"
@@ -25,6 +26,7 @@ $(VENV)/bin/python:
 install: $(VENV)/bin/python
 
 lint: install
+	$(PY) -m ruff format --check .
 	$(PY) -m ruff check .
 
 test: install

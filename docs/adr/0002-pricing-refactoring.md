@@ -2,7 +2,7 @@
 
 ## Status
 
-Прийнято. Реалізацію винесено в PR #15: https://github.com/EduardST-coder/lost-and-found-system/pull/15. PR очікує code review і ще не злитий.
+Прийнято. Реалізацію виконано в PR #15 і злито в `main`: https://github.com/EduardST-coder/lost-and-found-system/pull/15. Власних review-коментарів до PR не отримано.
 
 ## Context
 

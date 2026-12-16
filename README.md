@@ -1,3 +1,4 @@
+[![CI](https://github.com/EduardST-coder/lost-and-found-system/actions/workflows/ci.yml/badge.svg)](https://github.com/EduardST-coder/lost-and-found-system/actions/workflows/ci.yml)
 # Бюро знахідок — Lost and Found System
 
 Вебсервіс для обліку загублених і знайдених речей. Допомагає створювати записи про знайдені предмети, переглядати список знахідок, знаходити інформацію про окрему річ та перевіряти доступність сервісу.

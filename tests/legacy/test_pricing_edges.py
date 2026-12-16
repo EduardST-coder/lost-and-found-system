@@ -71,6 +71,12 @@ def test_staff_customer_gets_discount():
     assert calculate_order_total(items, "staff", None, "local") == 510.0
 
 
+def test_staff_high_discount_applies_above_1000():
+    items = [{"price": 1001, "quantity": 1}]
+
+    assert calculate_order_total(items, "staff", None, "local") == 800.8
+
+
 def test_unknown_customer_type_gets_no_discount():
     items = [{"price": 600, "quantity": 1}]
 

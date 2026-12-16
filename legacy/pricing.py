@@ -21,6 +21,18 @@ INTERNATIONAL_DELIVERY_FEE_LOW = 150
 INTERNATIONAL_DELIVERY_FEE_HIGH = 100
 
 
+def _calculate_delivery_fee(total, region):
+    if region == "local":
+        return 0
+    if region == "national":
+        return 0 if total > FREE_DELIVERY_THRESHOLD else NATIONAL_DELIVERY_FEE
+    return (
+        INTERNATIONAL_DELIVERY_FEE_HIGH
+        if total > FREE_DELIVERY_THRESHOLD
+        else INTERNATIONAL_DELIVERY_FEE_LOW
+    )
+
+
 def calculate_order_total(items, customer_type, promo_code, region):
     total = 0
 
@@ -55,16 +67,7 @@ def calculate_order_total(items, customer_type, promo_code, region):
     elif promo_code == "SPRING" and total > SPRING_DISCOUNT_THRESHOLD:
         total -= SPRING_DISCOUNT_AMOUNT
 
-    if region == "local":
-        delivery = 0
-    elif region == "national":
-        delivery = 0 if total > FREE_DELIVERY_THRESHOLD else NATIONAL_DELIVERY_FEE
-    else:
-        delivery = (
-            INTERNATIONAL_DELIVERY_FEE_HIGH
-            if total > FREE_DELIVERY_THRESHOLD
-            else INTERNATIONAL_DELIVERY_FEE_LOW
-        )
+    delivery = _calculate_delivery_fee(total, region)
 
     total += delivery
 

@@ -51,10 +51,10 @@ curl http://127.0.0.1:8000/health
 
 ## Запуск з релізу
 
-Опублікований Docker-образ версії `v0.1.0` запускається командою:
+Опублікований Docker-образ версії `v0.1.1` запускається командою:
 
 ```bash
-docker run --rm -p 8000:8000 ghcr.io/eduardst-coder/lost-and-found-system:v0.1.0
+docker run --rm -p 8000:8000 -e APP_ENV=production ghcr.io/eduardst-coder/lost-and-found-system:v0.1.1
 ```
 
 ## Тести і лінтер
